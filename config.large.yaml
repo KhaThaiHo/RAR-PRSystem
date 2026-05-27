@@ -1,0 +1,48 @@
+# Config for large datasets (~1M rows) — avoids OOM / "Killed"
+data:
+  train_path: data/train_set.csv
+  val_path: data/val_set.csv
+  test_path: data/test_set.csv
+  journals_path: data/journal_category.csv
+
+encoder:
+  backend: tfidf
+  tfidf_max_features: 4096      # lower = less RAM (4096 x 4 bytes x N rows)
+  fit_sample_size: 100000       # vocabulary fit on 100k sample only
+  batch_size: 16
+
+scale:
+  csv_chunksize: 10000          # rows read per CSV chunk
+  encode_batch_rows: 1000       # rows encoded per batch
+  corpus_max_papers: 200000     # retrieval index: subsample 200k from 1M (null = all)
+  corpus_seed: 42
+  search_chunk_size: 50000      # chunked similarity search
+  max_train_rows: 500000        # bỏ key hoặc null = toàn bộ (dễ OOM với 1M)
+  max_train_queries: 100000     # bỏ key hoặc null = mọi query
+  max_val_rows:
+  max_val_queries:
+  show_progress: true
+
+retrieval:
+  top_n_papers: 50
+  top_m_prototypes: 30
+  top_k_scope: 20
+  top_k_category: 20
+  paper_index_path: artifacts/paper_index.npz
+  journal_index_path: artifacts/journal_index.npz
+
+features:
+  top_k_sim: 5
+  recency_decay: 0.95
+
+ranker:
+  backend: sklearn
+  model_path: artifacts/lambdamart_ranker.txt
+  feature_names_path: artifacts/feature_names.json
+  n_estimators: 100
+  learning_rate: 0.05
+
+training:
+  negative_sample_ratio: 5
+  min_candidates: 50
+  artifacts_dir: artifacts

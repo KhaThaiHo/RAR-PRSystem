@@ -1,0 +1,46 @@
+# Fast local config — no GPU / HuggingFace download required
+data:
+  train_path: data/train_set.csv
+  val_path: data/val_set.csv
+  test_path: data/test_set.csv
+  journals_path: data/journal_category.csv
+
+encoder:
+  backend: tfidf
+  tfidf_max_features: 8192
+  fit_sample_size: 100000
+  batch_size: 16
+
+scale:
+  csv_chunksize: 10000
+  encode_batch_rows: 2000
+  corpus_max_papers: null
+  search_chunk_size: 50000
+  max_train_queries: null
+  show_progress: false
+
+retrieval:
+  top_n_papers: 50
+  top_m_prototypes: 30
+  top_k_scope: 20
+  top_k_category: 20
+  paper_index_path: artifacts/paper_index.npz
+  journal_index_path: artifacts/journal_index.npz
+
+features:
+  top_k_sim: 5
+  recency_decay: 0.95
+
+ranker:
+  backend: sklearn
+  model_path: artifacts/lambdamart_ranker.txt
+  feature_names_path: artifacts/feature_names.json
+  num_leaves: 31
+  learning_rate: 0.05
+  n_estimators: 100
+  eval_at: [1, 5, 10]
+
+training:
+  negative_sample_ratio: 5
+  min_candidates: 50
+  artifacts_dir: artifacts
