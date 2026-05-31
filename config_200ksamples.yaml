@@ -1,0 +1,39 @@
+data:
+  train_path: /kaggle/input/datasets/basdong/paper-submission/train_set.csv
+  val_path: /kaggle/input/datasets/basdong/paper-submission/val_set.csv
+  test_path: /kaggle/input/datasets/basdong/paper-submission/test_set.csv
+  journals_path: /kaggle/input/datasets/basdong/paper-submission/journal_category.csv
+
+encoder:
+  backend: specter2          # specter2 | tfidf
+  model_name: allenai/specter2_base
+  device: auto               # auto | cuda | cpu | mps
+  batch_size: 16
+  max_length: 512
+  tfidf_max_features: 8192
+
+retrieval:
+  top_n_papers: 50
+  top_m_prototypes: 30
+  top_k_scope: 20
+  top_k_category: 20
+  paper_index_path: /kaggle/working/artifacts/paper_index.npz
+  journal_index_path: /kaggle/working/artifacts/journal_index.npz
+
+features:
+  top_k_sim: 5
+  recency_decay: 0.95
+
+ranker:
+  backend: lightgbm          # lightgbm | sklearn
+  model_path: /kaggle/working/artifacts/lambdamart_ranker.txt
+  feature_names_path: /kaggle/working/artifacts/feature_names.json
+  num_leaves: 31
+  learning_rate: 0.05
+  n_estimators: 200
+  eval_at: [1, 5, 10]
+
+training:
+  negative_sample_ratio: 5
+  min_candidates: 50
+  artifacts_dir: /kaggle/working/artifacts

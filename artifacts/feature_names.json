@@ -1,0 +1,15 @@
+[
+  "max_paper_sim",
+  "mean_paper_sim",
+  "topk_mean_paper_sim",
+  "paper_evidence_count",
+  "recency_weighted_sim",
+  "prototype_distance",
+  "scope_similarity",
+  "category_match",
+  "keyword_overlap",
+  "in_from_papers",
+  "in_from_prototypes",
+  "in_from_scope",
+  "in_from_category"
+]
